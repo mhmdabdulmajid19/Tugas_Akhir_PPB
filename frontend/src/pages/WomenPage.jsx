@@ -1,3 +1,4 @@
+// src/pages/WomenPage.jsx (GANTI SELURUH FILE)
 import { useState } from "react";
 import { useClothing } from "../hooks/useClothing";
 import ClothingCard from "../components/common/ClothingCard";
@@ -8,11 +9,6 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import ErrorMessage from "../components/common/ErrorMessage";
 import EmptyState from "../components/common/EmptyState";
 
-/**
- * Women's clothing page component
- * @param {Object} props - Component props
- * @param {Function} props.onClothingClick - Clothing click handler
- */
 export default function WomenPage({ onClothingClick }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState({});
@@ -42,45 +38,45 @@ export default function WomenPage({ onClothingClick }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20 md:pb-8">
-      <main className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
-        {/* Page header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-            Women's Clothing
+    <div className="min-h-screen bg-gray-50">
+      <main className="max-w-7xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        {/* Page Header */}
+        <div className="mb-6">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+            Pakaian Wanita
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Explore elegant women's fashion for every occasion
+          <p className="text-gray-600 text-sm">
+            Jelajahi koleksi fashion wanita yang elegan
           </p>
         </div>
 
-        {/* Search bar */}
+        {/* Search Bar */}
         <SearchBar
           onSearch={handleSearch}
-          placeholder="Search women's clothing..."
+          placeholder="Cari pakaian wanita..."
         />
 
-        {/* Filter bar */}
+        {/* Filter Bar */}
         <FilterBar onFilterChange={handleFilterChange} filters={filters} />
 
-        {/* Loading state */}
-        {loading && <LoadingSpinner text="Loading women's clothing..." />}
+        {/* Loading State */}
+        {loading && <LoadingSpinner text="Memuat pakaian wanita..." />}
 
-        {/* Error state */}
+        {/* Error State */}
         {error && <ErrorMessage message={error} onRetry={refetch} />}
 
-        {/* Empty state */}
+        {/* Empty State */}
         {!loading && !error && clothing.length === 0 && (
           <EmptyState
-            title="No items found"
-            description="Try adjusting your search or filters"
+            title="Tidak ada item"
+            description="Coba ubah pencarian atau filter Anda"
           />
         )}
 
-        {/* Clothing grid */}
+        {/* Clothing Grid - MOBILE FIRST: 2 kolom, tablet 3, desktop 4 */}
         {!loading && !error && clothing.length > 0 && (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
               {clothing.map((item) => (
                 <ClothingCard
                   key={item.id}

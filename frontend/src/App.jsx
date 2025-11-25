@@ -1,7 +1,7 @@
 // frontend/src/App.jsx
 import { useState } from 'react';
 import DesktopNavbar from './components/navbar/DesktopNavbar';
-import MobileNavbar from './components/navbar/MobileNavbar';
+import BottomNavbar from './components/navbar/BottomNavbar'; // CHANGED: MobileNavbar -> BottomNavbar
 import HomePage from './pages/HomePage';
 import MenPage from './pages/MenPage';
 import WomenPage from './pages/WomenPage';
@@ -91,7 +91,7 @@ function App() {
         )}
       </main>
 
-      <MobileNavbar 
+      <BottomNavbar 
         currentPage={currentPage}
         onNavigate={handleNavigation}
       />
