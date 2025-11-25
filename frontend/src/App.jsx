@@ -1,35 +1,102 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// frontend/src/App.jsx
+import { useState } from 'react';
+import DesktopNavbar from './components/navbar/DesktopNavbar';
+import MobileNavbar from './components/navbar/MobileNavbar';
+import HomePage from './pages/HomePage';
+import MenPage from './pages/MenPage';
+import WomenPage from './pages/WomenPage';
+import FavoritesPage from './pages/FavoritesPage';
+import ProfilePage from './pages/ProfilePage';
+import DetailPage from './pages/DetailPage';
+import SplashScreen from './pages/SplashScreen';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [showSplash, setShowSplash] = useState(true);
+  const [currentPage, setCurrentPage] = useState('home');
+  const [selectedClothingId, setSelectedClothingId] = useState(null);
+  const [viewMode, setViewMode] = useState('list'); // 'list' or 'detail'
 
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+  };
+
+  const handleNavigation = (page) => {
+    setCurrentPage(page);
+    setViewMode('list');
+    setSelectedClothingId(null);
+  };
+
+  const handleClothingClick = (clothingId) => {
+    setSelectedClothingId(clothingId);
+    setViewMode('detail');
+  };
+
+  const handleBackFromDetail = () => {
+    setViewMode('list');
+    setSelectedClothingId(null);
+  };
+
+  // Handle deep linking for shared items
+  useState(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const clothingId = urlParams.get('clothingId');
+    if (clothingId) {
+      setSelectedClothingId(clothingId);
+      setViewMode('detail');
+      // Clean URL
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
+
+  if (showSplash) {
+    return <SplashScreen onComplete={handleSplashComplete} />;
+  }
+
+  // Render detail page
+  if (viewMode === 'detail' && selectedClothingId) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <DetailPage 
+          clothingId={selectedClothingId}
+          onBack={handleBackFromDetail}
+        />
+      </div>
+    );
+  }
+
+  // Render list pages with navigation
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen bg-gray-50">
+      <DesktopNavbar 
+        currentPage={currentPage}
+        onNavigate={handleNavigation}
+      />
+
+      <main className="min-h-screen">
+        {currentPage === 'home' && (
+          <HomePage onClothingClick={handleClothingClick} />
+        )}
+        {currentPage === 'men' && (
+          <MenPage onClothingClick={handleClothingClick} />
+        )}
+        {currentPage === 'women' && (
+          <WomenPage onClothingClick={handleClothingClick} />
+        )}
+        {currentPage === 'favorites' && (
+          <FavoritesPage onClothingClick={handleClothingClick} />
+        )}
+        {currentPage === 'profile' && (
+          <ProfilePage />
+        )}
+      </main>
+
+      <MobileNavbar 
+        currentPage={currentPage}
+        onNavigate={handleNavigation}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;
